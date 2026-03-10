@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche 21 — Chute libre 1D · Physique Seconde</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:      #fdf6e3;
+    --cream-dk:   #f5ead0;
+    --line:       #e2d8c0;
+    --ink:        #2c1f0e;
+    --ink-lt:     #5c4a30;
+    --blue:       #1a4fa0;
+    --blue-lt:    #dce8f8;
+    --def-bg:     #fff0f0;
+    --def-border: #c0392b;
+    --def-label:  #c0392b;
+    --def-text:   #7a1010;
+    --hp-bg:      #f5f0ff;
+    --hp-border:  #7c3aed;
+    --hp-label:   #7c3aed;
+    --hp-text:    #3b1a6e;
+    --red:        #b03030;
+    --green:      #1a6b3a;
+    --sub:        #8a7560;
+    --margin-color: #e8b8b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background: #e8e0d0;
+    color: var(--ink);
+    line-height: 1.85;
+    padding: 40px 20px 80px;
+  }
+
+  .page-header {
+    max-width: 760px; margin: 0 auto 32px;
+    background: var(--cream-dk);
+    border: 2px solid var(--ink); border-radius: 3px;
+    padding: 28px 36px; position: relative;
+    box-shadow: 4px 4px 0 rgba(44,31,14,0.15);
+  }
+  .page-header::before {
+    content: ''; position: absolute;
+    top: 6px; left: 6px; right: -6px; bottom: -6px;
+    background: rgba(44,31,14,0.07); border-radius: 3px; z-index: -1;
+  }
+  .header-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 16px; padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .matiere {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--sub); margin-bottom: 6px;
+  }
+  .fiche-title {
+    font-family: 'Caveat', cursive; font-size: 3rem;
+    font-weight: 700; color: var(--ink); line-height: 1.1;
+  }
+  .fiche-subtitle {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: 1rem; color: var(--ink-lt); margin-top: 6px;
+  }
+  .header-badges {
+    text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  .niveau-badge {
+    display: inline-block; background: var(--ink); color: var(--cream);
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 2px;
+  }
+  .prereq-tag {
+    font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--red);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .prereq-tag::before { content: '↳'; }
+
+  .breadcrumb {
+    max-width: 760px; margin: 0 auto 24px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--sub);
+    letter-spacing: 0.05em; display: flex; gap: 8px; align-items: center;
+  }
+  .breadcrumb a { color: var(--sub); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--ink); }
+
+  .cahier {
+    max-width: 760px; margin: 0 auto;
+    background: var(--cream); border: 1.5px solid #bfb090; border-radius: 2px;
+    box-shadow: 3px 3px 0 rgba(44,31,14,0.12); position: relative; overflow: hidden;
+  }
+  .cahier::before {
+    content: ''; position: absolute;
+    top: 0; left: 64px; width: 1.5px; height: 100%;
+    background: var(--margin-color); z-index: 1; pointer-events: none;
+  }
+  .spirale {
+    position: absolute; top: 0; left: 0; width: 52px; height: 100%;
+    background: repeating-linear-gradient(180deg, transparent, transparent 28px, rgba(44,31,14,0.07) 28px, rgba(44,31,14,0.07) 30px);
+    z-index: 2; pointer-events: none;
+  }
+  .spirale::after {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 100%;
+    background: repeating-linear-gradient(180deg, transparent, transparent 24px, #bfb090 24px, #bfb090 30px, transparent 30px, transparent 44px);
+    border-radius: 4px;
+  }
+  .cahier-body {
+    padding: 36px 44px 44px 88px; background: var(--cream); position: relative; z-index: 3;
+  }
+
+  .section-titre {
+    font-family: 'Caveat', cursive; font-size: 2rem; font-weight: 700;
+    color: var(--blue); margin: 44px 0 14px; padding-bottom: 4px;
+    border-bottom: 2px solid var(--blue); display: inline-block;
+  }
+  .section-titre:first-child { margin-top: 0; }
+
+  .sous-titre {
+    font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700;
+    color: var(--red); margin: 32px 0 10px;
+  }
+
+  .cahier-body p { font-size: 1rem; line-height: 1.85; margin-bottom: 14px; }
+  .cahier-body p:last-child { margin-bottom: 0; }
+
+  .f {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.88em;
+    background: rgba(26,79,160,0.1); padding: 1px 5px;
+    border-radius: 3px; color: var(--blue); white-space: nowrap;
+  }
+
+  .formule {
+    background: #fffde8; border: 1.5px solid #d4b800; border-radius: 3px;
+    padding: 14px 20px 14px 22px; margin: 18px 0;
+    font-family: 'Caveat', cursive; font-size: 1.6rem; font-weight: 700;
+    color: var(--ink); position: relative; box-shadow: 2px 2px 0 rgba(212,184,0,0.3);
+  }
+  .formule::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%; background: #d4b800; border-radius: 3px 0 0 3px;
+  }
+  .formule-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 400;
+    color: var(--sub); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 6px; display: block;
+  }
+
+  .def-box {
+    border: 1.5px solid var(--def-border); border-radius: 3px;
+    padding: 16px 20px; margin: 18px 0;
+    background: var(--def-bg); position: relative;
+  }
+  .def-label {
+    font-family: 'Caveat', cursive; font-size: 1rem; font-weight: 700;
+    color: var(--def-label); position: absolute;
+    top: -13px; left: 12px; background: var(--def-bg); padding: 0 6px;
+  }
+  .def-box p { font-size: 1rem; line-height: 1.75; color: var(--def-text); }
+  .def-box strong { color: var(--def-border); }
+
+  .remarque {
+    border: 1.5px dashed var(--red); border-radius: 3px;
+    padding: 16px 20px; margin: 18px 0; background: #fdf0f0; position: relative;
+  }
+  .remarque-label {
+    font-family: 'Caveat', cursive; font-size: 1rem; font-weight: 700;
+    color: var(--red); position: absolute; top: -13px; left: 12px;
+    background: #fdf0f0; padding: 0 6px;
+  }
+  .remarque p { font-size: 1rem; line-height: 1.75; color: #5a1010; margin-bottom: 10px; }
+  .remarque p:last-child { margin-bottom: 0; }
+  .remarque strong { color: var(--red); }
+
+  .astuce {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: #edfaf3; border: 1.5px solid var(--green);
+    border-radius: 3px; padding: 14px 18px; margin: 18px 0;
+  }
+  .astuce-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .astuce p { font-size: 0.97rem; line-height: 1.75; color: #0d3a20; margin-bottom: 0; }
+
+  .hors-prog {
+    background: var(--hp-bg); border: 1.5px solid var(--hp-border);
+    border-radius: 2px 2px 2px 18px; padding: 18px 22px; margin: 32px 0;
+    box-shadow: 2px 3px 8px rgba(124,58,237,0.12); transform: rotate(-0.5deg);
+  }
+  .hors-prog-badge {
+    font-family: 'Caveat', cursive; font-size: 1.2rem; font-weight: 700;
+    color: var(--hp-label); display: block; margin-bottom: 8px;
+  }
+  .hors-prog p { font-size: 0.97rem; line-height: 1.75; color: var(--hp-text); font-style: italic; margin-bottom: 0; }
+
+  .img-slot {
+    border: 1.5px solid var(--line); border-radius: 3px; overflow: hidden;
+    margin: 18px 0; box-shadow: 2px 2px 0 rgba(44,31,14,0.1);
+  }
+  .img-slot img { width: 100%; display: block; }
+  .img-caption {
+    font-family: 'Caveat', cursive; font-size: 1rem; color: var(--sub);
+    text-align: center; padding: 6px 12px;
+    background: var(--cream-dk); border-top: 1px solid var(--line);
+  }
+  .img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.96rem; margin: 18px 0; }
+  th {
+    background: var(--cream-dk); font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--sub); padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--line);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(26,79,160,0.04); }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; }
+  .blue-text { color: var(--blue); font-weight: 600; }
+
+  .methode-box {
+    background: var(--blue-lt); border: 1.5px solid var(--blue);
+    border-radius: 3px; padding: 18px 22px; margin: 18px 0; position: relative;
+  }
+  .methode-label {
+    font-family: 'Caveat', cursive; font-size: 1rem; font-weight: 700;
+    color: var(--blue); position: absolute; top: -13px; left: 12px;
+    background: var(--blue-lt); padding: 0 6px;
+  }
+  .methode-box ol { padding-left: 22px; }
+  .methode-box ol li { font-size: 1rem; line-height: 1.85; margin-bottom: 8px; color: var(--ink); }
+  .methode-box ol li:last-child { margin-bottom: 0; }
+
+  .exo-section {
+    max-width: 760px; margin: 32px auto 0; background: #f8f8f0;
+    border: 1.5px solid #bfb090; border-top: 4px solid var(--green);
+    border-radius: 2px; box-shadow: 3px 3px 0 rgba(44,31,14,0.1); overflow: hidden;
+  }
+  .exo-header { background: var(--green); padding: 12px 24px; display: flex; align-items: center; gap: 10px; }
+  .exo-header-title { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700; color: white; }
+  .exo-body { padding: 28px 36px; background: #f8f8f0; font-size: 1rem; line-height: 1.85; }
+  .exo-body p { margin-bottom: 12px; }
+
+  details.correction { margin-top: 20px; }
+  details.correction summary {
+    cursor: pointer; font-family: 'Caveat', cursive; font-size: 1.2rem; font-weight: 600;
+    color: var(--green); user-select: none; padding: 6px 0;
+    list-style: none; display: flex; align-items: center; gap: 8px;
+  }
+  details.correction summary::before { content: '▶'; font-size: 0.7rem; transition: transform 0.2s; }
+  details[open].correction summary::before { transform: rotate(90deg); }
+  .correction-body {
+    background: #f0f8f0; border-left: 3px solid var(--green);
+    padding: 16px 20px; margin-top: 10px; border-radius: 0 4px 4px 0;
+    font-size: 0.97rem; line-height: 1.85;
+  }
+  .correction-body p { margin-bottom: 10px; }
+  .correction-body p:last-child { margin-bottom: 0; }
+
+  .page-footer {
+    max-width: 760px; margin: 28px auto 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--sub);
+    flex-wrap: wrap; gap: 8px;
+  }
+  .nav-fiches { display: flex; gap: 10px; }
+  .nav-btn {
+    background: var(--ink); color: var(--cream); font-family: 'Caveat', cursive;
+    font-size: 1.1rem; font-weight: 600; padding: 5px 18px; border-radius: 2px;
+    text-decoration: none; transition: background 0.15s;
+    box-shadow: 2px 2px 0 rgba(44,31,14,0.2);
+  }
+  .nav-btn:hover { background: var(--blue); }
+  .nav-btn.disabled { background: #aaa; pointer-events: none; box-shadow: none; }
+
+  @media (max-width: 640px) {
+    .cahier-body { padding: 24px 20px 32px 72px; }
+    .fiche-title { font-size: 2.2rem; }
+    .img-row { grid-template-columns: 1fr; }
+    .page-header { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-top">
+    <div>
+      <div class="matiere">Physique · Seconde · Mécanique</div>
+      <div class="fiche-title">Chute libre 1D</div>
+      <div class="fiche-subtitle">Tomber sans frottement — Newton + Galilée réunis</div>
+    </div>
+    <div class="header-badges">
+      <span class="niveau-badge">Niveau 5 — Fiche 21</span>
+      <span class="prereq-tag">F08, F10, F19, F20</span>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumb">
+  <a href="index.html">Accueil</a><span>›</span>
+  <span>Niveau 5 — Application</span><span>›</span>
+  <span>F21 · Chute libre 1D</span>
+</div>
+
+<div class="cahier">
+  <div class="spirale"></div>
+  <div class="cahier-body">
+
+    <div class="section-titre">1. Qu'est-ce que la chute libre ?</div>
+
+    <p>
+      Laisser tomber un objet depuis une hauteur — tout le monde a vu ça.
+      Mais ce que la physique appelle <strong>chute libre</strong> est un cas précis :
+      un objet qui tombe <em>sous la seule action de son poids</em>,
+      sans aucune résistance de l'air, sans frottement d'aucune sorte.
+    </p>
+    <p>
+      Dans la réalité, l'air freine toujours un peu.
+      Mais pour une bille en métal, une pierre, ou tout objet dense et rapide,
+      l'air est négligeable — et on se ramène à la chute libre.
+      Dans le vide (sous une cloche à vide par exemple), c'est parfait.
+    </p>
+
+    <div class="def-box">
+      <span class="def-label">Définition</span>
+      <p>
+        La <strong>chute libre</strong> est le mouvement d'un objet soumis
+        <strong>uniquement à son poids</strong> (aucun autre force).
+        Elle est rectiligne (en 1D : axe vertical) et uniformément accélérée (MRUA)
+        avec <strong>a = g ≈ 9,8 m/s²</strong> dirigée vers le bas.
+      </p>
+    </div>
+
+    <div class="section-titre">2. Application de Newton 2 — démonstration</div>
+
+    <p>
+      On applique le principe fondamental de la dynamique (F20) à l'objet en chute libre.
+      Bilan des forces : une seule force, le poids P<sup style="font-size:0.7em;line-height:1">→</sup> = m·g vers le bas.
+    </p>
+
+    <div class="methode-box">
+      <span class="methode-label">Démonstration : ΣF = ma → a = g</span>
+      <ol>
+        <li><strong>Système :</strong> l'objet en chute (masse m).</li>
+        <li><strong>Bilan des forces :</strong> P<sup style="font-size:0.7em;line-height:1">→</sup> = m·g (seule force, vers le bas). Pas de réaction normale, pas de frottement.</li>
+        <li><strong>Axe y :</strong> sens positif vers le bas. Projection : ΣF<sub>y</sub> = P = m·g</li>
+        <li><strong>Application PFD :</strong> m·g = m·a → <strong>a = g ≈ 9,8 m/s²</strong> vers le bas.</li>
+      </ol>
+    </div>
+
+    <p>
+      La masse <span class="f">m</span> se simplifie des deux côtés.
+      C'est la conclusion la plus remarquable : <strong>l'accélération est indépendante de la masse</strong>.
+      Une plume et un boulet de canon tombent à la même accélération dans le vide.
+      Galilée l'avait pressenti depuis la Tour de Pise — Newton l'a prouvé.
+    </p>
+
+    <div class="formule">
+      a = g ≈ 9,8 m/s²
+      <span class="formule-label">Accélération en chute libre — indépendante de la masse</span>
+    </div>
+
+    <div class="section-titre">3. Les équations du mouvement</div>
+
+    <p>
+      On choisit un axe y orienté vers le bas, origine au point de départ.
+      Si l'objet est lâché sans vitesse initiale (v<sub>0</sub> = 0) :
+    </p>
+
+    <div class="formule">
+      v(t) = g · t
+      <span class="formule-label">Vitesse en fonction du temps (départ depuis le repos)</span>
+    </div>
+
+    <div class="formule">
+      y(t) = ½ · g · t²
+      <span class="formule-label">Position en fonction du temps (départ depuis le repos)</span>
+    </div>
+
+    <p>
+      Si l'objet est lancé avec une vitesse initiale v<sub>0</sub>
+      (vers le bas, dans le sens positif de l'axe) :
+    </p>
+
+    <div class="formule">
+      v(t) = v<sub style="font-size:0.7em;line-height:1">0</sub> + g · t
+      &nbsp;&nbsp;&nbsp;
+      y(t) = v<sub style="font-size:0.7em;line-height:1">0</sub> · t + ½ · g · t²
+      <span class="formule-label">Cas général — avec vitesse initiale</span>
+    </div>
+
+    <p>
+      Une formule pratique relie vitesse, position et accélération
+      sans faire apparaître le temps — utile quand on ne connaît pas t :
+    </p>
+
+    <div class="formule">
+      v² = v<sub style="font-size:0.7em;line-height:1">0</sub>² + 2 · g · h
+      <span class="formule-label">Relation vitesse-position — h = hauteur de chute</span>
+    </div>
+
+    <div class="img-row">
+      <div>
+        <div class="img-slot">
+          <img src="images/fiche21_chute-libre-schema.png" alt="Objet en chute libre avec axe y, vecteurs vitesse et poids">
+          <div class="img-caption">Fig. 1 — Schéma de la chute libre · F21</div>
+        </div>
+      </div>
+      <div>
+        <div class="img-slot">
+          <img src="images/fiche21_graphes.png" alt="Graphes y(t) parabole et v(t) droite pour la chute libre">
+          <div class="img-caption">Fig. 2 — Graphes y(t) et v(t) · F21</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-titre">4. Durée de chute et vitesse d'impact</div>
+
+    <p>
+      Pour un objet lâché depuis une hauteur h, départ de repos :
+    </p>
+
+    <div class="formule">
+      t = √(2h / g)
+      <span class="formule-label">Durée de chute depuis la hauteur h (v₀ = 0)</span>
+    </div>
+
+    <div class="formule">
+      v<sub style="font-size:0.7em;line-height:1">impact</sub> = g · t = √(2 · g · h)
+      <span class="formule-label">Vitesse à l'impact (v₀ = 0)</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Hauteur h</th><th>Durée t</th><th>Vitesse à l'impact</th><th>Équivalent</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 m (rebord table)</td>
+          <td class="mono">0,45 s</td>
+          <td class="mono blue-text">4,4 m/s</td>
+          <td>16 km/h</td>
+        </tr>
+        <tr>
+          <td>10 m (3 étages)</td>
+          <td class="mono">1,43 s</td>
+          <td class="mono blue-text">14 m/s</td>
+          <td>50 km/h</td>
+        </tr>
+        <tr>
+          <td>45 m (Tour Eiffel 1er étage)</td>
+          <td class="mono">3,03 s</td>
+          <td class="mono blue-text">29,7 m/s</td>
+          <td>107 km/h</td>
+        </tr>
+        <tr>
+          <td>324 m (sommet Tour Eiffel)</td>
+          <td class="mono">8,13 s</td>
+          <td class="mono blue-text">79,7 m/s</td>
+          <td>287 km/h</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="astuce">
+      <span class="astuce-icon">💡</span>
+      <p><strong>Règle pratique :</strong> chaque seconde de chute libre ajoute environ
+      <strong>10 m/s</strong> à la vitesse (avec g ≈ 10 m/s²).
+      Après 1 s : ~10 m/s, après 2 s : ~20 m/s, etc.
+      Et la distance parcourue est <em>proportionnelle au carré du temps</em> :
+      après 2 s on a parcouru 4× plus qu'après 1 s.</p>
+    </div>
+
+    <div class="section-titre">5. Le résultat de Galilée — tous les objets tombent pareil</div>
+
+    <p>
+      L'expérience de la Tour de Pise (attribuée à Galilée, vers 1590) démontre
+      qu'une boulet de 10 kg et une balle de 1 kg lâchés en même temps
+      touchent le sol au même instant.
+      Aristote pensait que l'objet plus lourd tomberait 10 fois plus vite — il avait tort.
+    </p>
+    <p>
+      On l'a vu dans la démonstration : la masse m se simplifie dans ΣF = ma.
+      C'est parce que la <em>force de gravité est proportionnelle à la masse</em>
+      (P = mg) et que <em>l'inertie est aussi proportionnelle à la masse</em> (ΣF = ma).
+      Ces deux effets se compensent exactement — et l'accélération résultante est g,
+      indépendante de m.
+    </p>
+
+    <div class="remarque">
+      <span class="remarque-label">⚠️ Deux erreurs classiques</span>
+      <p>
+        <strong>Erreur 1 :</strong> « Un objet lourd tombe plus vite. »
+        → Faux en chute libre. L'air crée une différence dans la réalité
+        (une plume est freinée, pas une bille de plomb), mais c'est l'air, pas la gravité.
+        Dans le vide, ils tombent identiquement.
+      </p>
+      <p>
+        <strong>Erreur 2 :</strong> Écrire les équations sans avoir choisi un axe et un sens positif.
+        Si le sens positif est vers le bas, g est positif (+9,8 m/s²).
+        Si le sens positif est vers le haut, g est négatif (−9,8 m/s²).
+        Choisir, écrire, et ne pas changer d'avis en cours de calcul.
+      </p>
+    </div>
+
+    <div class="hors-prog">
+      <span class="hors-prog-badge">⚡ Hors-programme — pour les curieux</span>
+      <p>
+        <strong>Avec résistance de l'air : la vitesse limite.</strong>
+        En réalité, l'air exerce une force de frottement f<sub>air</sub>
+        proportionnelle au carré de la vitesse (f = k·v²).
+        Au fur et à mesure que v augmente, f<sub>air</sub> augmente aussi,
+        jusqu'à compenser exactement le poids : ΣF = P − f<sub>air</sub> = 0,
+        donc a = 0. L'objet atteint sa <em>vitesse limite</em> (terminal velocity).
+        Pour un parachutiste sans parachute : ~200 km/h.
+        Avec parachute ouvert : ~20 km/h. La différence, c'est k — la surface et la traînée.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div class="exo-section">
+  <div class="exo-header">
+    <span>✏️</span>
+    <span class="exo-header-title">Exercice — La bille lâchée du pont</span>
+  </div>
+  <div class="exo-body">
+    <div class="img-slot" style="max-width: 480px; margin: 0 auto 20px;">
+      <img src="images/fiche21_exercice.png" alt="Bille lâchée depuis un pont de hauteur h">
+      <div class="img-caption">Fig. 3 — Bille en chute libre depuis un pont · F21</div>
+    </div>
+    <p>
+      Une bille est lâchée <strong>sans vitesse initiale</strong> depuis le dessus d'un pont
+      situé à <strong>h = 20 m</strong> au-dessus de la rivière.
+      On prend g = 9,8 m/s² et on néglige la résistance de l'air.
+      Axe y positif vers le bas, origine au point de lâcher.
+    </p>
+    <p>
+      <strong>1.</strong> Faire le bilan des forces sur la bille pendant la chute.<br>
+      <strong>2.</strong> En déduire l'expression de l'accélération a (en amplitude et direction).<br>
+      <strong>3.</strong> Calculer la durée de chute t jusqu'à la surface de l'eau.<br>
+      <strong>4.</strong> Calculer la vitesse d'impact v à l'arrivée dans l'eau.<br>
+      <strong>5.</strong> Bonus : à quelle hauteur se trouve la bille à t = 1 s ?
+    </p>
+    <details class="correction">
+      <summary>Voir la correction</summary>
+      <div class="correction-body">
+        <p><strong>1. Bilan des forces :</strong> une seule force, le poids P<sup style="font-size:0.7em;line-height:1">→</sup> = m·g vers le bas.
+        Pas de support → pas de réaction normale. Pas d'air → pas de frottement.</p>
+        <p><strong>2. Application PFD (axe y vers le bas) :</strong><br>
+        ΣF<sub>y</sub> = P = m·g = m·a → a = g = <strong>9,8 m/s²</strong> vers le bas.</p>
+        <p><strong>3. Durée de chute :</strong><br>
+        y(t) = ½·g·t² → h = ½·g·t² → t = √(2h/g) = √(2×20/9,8) = √(4,08) ≈ <strong>2,02 s</strong></p>
+        <p><strong>4. Vitesse d'impact :</strong><br>
+        v = g·t = 9,8 × 2,02 ≈ <strong>19,8 m/s ≈ 71 km/h</strong></p>
+        <p><strong>5. Bonus :</strong><br>
+        y(1) = ½ × 9,8 × 1² = <strong>4,9 m</strong> en dessous du point de départ.
+        Il reste 20 − 4,9 = <strong>15,1 m</strong> à parcourir.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>Physique Seconde · F21 · Chute libre 1D</span>
+  <div class="nav-fiches">
+    <a class="nav-btn" href="fiche20_newton2.html">← Fiche 20</a>
+    <a class="nav-btn disabled" href="#">Fin du parcours ✓</a>
+  </div>
+</div>
+
+</body>
+</html>

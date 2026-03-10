@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche 16 — Force magnétique · Physique Seconde</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:      #fdf6e3;
+    --cream-dk:   #f5ead0;
+    --line:       #e2d8c0;
+    --ink:        #2c1f0e;
+    --ink-lt:     #5c4a30;
+    --blue:       #1a4fa0;
+    --blue-lt:    #dce8f8;
+    --def-bg:     #fff0f0;
+    --def-border: #c0392b;
+    --def-label:  #c0392b;
+    --def-text:   #7a1010;
+    --hp-bg:      #f5f0ff;
+    --hp-border:  #7c3aed;
+    --hp-label:   #7c3aed;
+    --hp-text:    #3b1a6e;
+    --red:        #b03030;
+    --green:      #1a6b3a;
+    --sub:        #8a7560;
+    --margin-color: #e8b8b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Lora', Georgia, serif; background: #e8e0d0; color: var(--ink); line-height: 1.85; padding: 40px 20px 80px; }
+  .page-header { max-width: 760px; margin: 0 auto 32px; background: var(--cream-dk); border: 2px solid var(--ink); border-radius: 3px; padding: 28px 36px; position: relative; box-shadow: 4px 4px 0 rgba(44,31,14,0.15); }
+  .page-header::before { content: ''; position: absolute; top: 6px; left: 6px; right: -6px; bottom: -6px; background: rgba(44,31,14,0.07); border-radius: 3px; z-index: -1; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .matiere { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sub); margin-bottom: 6px; }
+  .fiche-title { font-family: 'Caveat', cursive; font-size: 3rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
+  .fiche-subtitle { font-family: 'Lora', serif; font-style: italic; font-size: 1rem; color: var(--ink-lt); margin-top: 6px; }
+  .header-badges { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .niveau-badge { display: inline-block; background: var(--ink); color: var(--cream); font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 2px; }
+  .prereq-tag { font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--red); display: flex; align-items: center; gap: 4px; }
+  .prereq-tag::before { content: '↳'; }
+  .breadcrumb { max-width: 760px; margin: 0 auto 24px; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--sub); letter-spacing: 0.05em; display: flex; gap: 8px; align-items: center; }
+  .breadcrumb a { color: var(--sub); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--ink); }
+  .cahier { max-width: 760px; margin: 0 auto; background: var(--cream); border: 1.5px solid #bfb090; border-radius: 2px; box-shadow: 3px 3px 0 rgba(44,31,14,0.12); position: relative; overflow: hidden; }
+  .cahier::before { content: ''; position: absolute; top: 0; left: 64px; width: 1.5px; height: 100%; background: var(--margin-color); z-index: 1; pointer-events: none; }
+  .spirale { position: absolute; top: 0; left: 0; width: 52px; height: 100%; background: repeating-linear-gradient(180deg, transparent, transparent 28px, rgba(44,31,14,0.07) 28px, rgba(44,31,14,0.07) 30px); z-index: 2; pointer-events: none; }
+  .spirale::after { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 14px; height: 100%; background: repeating-linear-gradient(180deg, transparent, transparent 24px, #bfb090 24px, #bfb090 30px, transparent 30px, transparent 44px); border-radius: 4px; }
+  .cahier-body { padding: 36px 44px 44px 88px; background: var(--cream); position: relative; z-index: 3; }
+  .section-titre { font-family: 'Caveat', cursive; font-size: 2rem; font-weight: 700; color: var(--blue); margin: 44px 0 14px; padding-bottom: 4px; border-bottom: 2px solid var(--blue); display: inline-block; }
+  .section-titre:first-child { margin-top: 0; }
+  .sous-titre { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700; color: var(--red); margin: 32px 0 10px; }
+  .cahier-body p { font-size: 1rem; line-height: 1.85; margin-bottom: 14px; }
+  .cahier-body p:last-child { margin-bottom: 0; }
+  .f { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; background: rgba(26,79,160,0.1); padding: 1px 5px; border-radius: 3px; color: var(--blue); white-space: nowrap; }
+  .formule { background: #fffde8; border: 1.5px solid #d4b800; border-radius: 3px; padding: 14px 20px 14px 22px; margin: 18px 0; font-family: 'Caveat', cursive; font-size: 1.6rem; font-weight: 700; color: var(--ink); position: relative; box-shadow: 2px 2px 0 rgba(212,184,0,0.3); }
+  .formule::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #d4b800; border-radius: 3px 0 0 3px; }
+  .formule-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 400; color: var(--sub); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; display: block; }
+  .def-box { border: 1.5px solid var(--def-border); border-radius: 3px; padding: 16px 20px; margin: 18px 0; background: var(--def-bg); position: relative; }
+  .def-label { font-family: 'Caveat', cursive; font-size: 1rem; font-weight: 700; color: var(--def-label); position: absolute; top: -13px; left: 12px; background: var(--def-bg); padding: 0 6px; }
+  .def-box p { font-size: 1rem; line-height: 1.75; color: var(--def-text); }
+  .def-box strong { color: var(--def-border); }
+  .remarque { border: 1.5px dashed var(--red); border-radius: 3px; padding: 16px 20px; margin: 18px 0; background: #fdf0f0; position: relative; }
+  .remarque-label { font-family: 'Caveat', cursive; font-size: 1rem; font-weight: 700; color: var(--red); position: absolute; top: -13px; left: 12px; background: #fdf0f0; padding: 0 6px; }
+  .remarque p { font-size: 1rem; line-height: 1.75; color: #5a1010; margin-bottom: 0; }
+  .remarque strong { color: var(--red); }
+  .hors-prog { background: var(--hp-bg); border: 1.5px solid var(--hp-border); border-radius: 2px 2px 2px 18px; padding: 18px 22px; margin: 32px 0; box-shadow: 2px 3px 8px rgba(124,58,237,0.12); transform: rotate(-0.5deg); }
+  .hors-prog-badge { font-family: 'Caveat', cursive; font-size: 1.2rem; font-weight: 700; color: var(--hp-label); display: block; margin-bottom: 8px; }
+  .hors-prog p { font-size: 0.97rem; line-height: 1.75; color: var(--hp-text); font-style: italic; margin-bottom: 0; }
+  .astuce { display: flex; gap: 14px; align-items: flex-start; background: #edfaf3; border: 1.5px solid var(--green); border-radius: 3px; padding: 14px 18px; margin: 18px 0; }
+  .astuce-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .astuce p { font-size: 0.97rem; line-height: 1.75; color: #0d3a20; margin-bottom: 0; }
+  .img-slot { border: 1.5px solid var(--line); border-radius: 3px; overflow: hidden; margin: 18px 0; box-shadow: 2px 2px 0 rgba(44,31,14,0.1); }
+  .img-slot img { width: 100%; display: block; }
+  .img-caption { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--sub); text-align: center; padding: 6px 12px; background: var(--cream-dk); border-top: 1px solid var(--line); }
+  .img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.96rem; margin: 18px 0; }
+  th { background: var(--cream-dk); font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--line); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(26,79,160,0.04); }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; }
+  .blue-text { color: var(--blue); font-weight: 600; }
+  .exo-section { max-width: 760px; margin: 32px auto 0; background: #f8f8f0; border: 1.5px solid #bfb090; border-top: 4px solid var(--green); border-radius: 2px; box-shadow: 3px 3px 0 rgba(44,31,14,0.1); overflow: hidden; }
+  .exo-header { background: var(--green); padding: 12px 24px; display: flex; align-items: center; gap: 10px; }
+  .exo-header-title { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700; color: white; }
+  .exo-body { padding: 28px 36px; background: #f8f8f0; font-size: 1rem; line-height: 1.85; }
+  .exo-body p { margin-bottom: 12px; }
+  details.correction { margin-top: 20px; }
+  details.correction summary { cursor: pointer; font-family: 'Caveat', cursive; font-size: 1.2rem; font-weight: 600; color: var(--green); user-select: none; padding: 6px 0; list-style: none; display: flex; align-items: center; gap: 8px; }
+  details.correction summary::before { content: '▶'; font-size: 0.7rem; transition: transform 0.2s; }
+  details[open].correction summary::before { transform: rotate(90deg); }
+  .correction-body { background: #f0f8f0; border-left: 3px solid var(--green); padding: 16px 20px; margin-top: 10px; border-radius: 0 4px 4px 0; font-size: 0.97rem; line-height: 1.85; }
+  .correction-body p { margin-bottom: 10px; }
+  .correction-body p:last-child { margin-bottom: 0; }
+  .page-footer { max-width: 760px; margin: 28px auto 0; display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--sub); flex-wrap: wrap; gap: 8px; }
+  .nav-fiches { display: flex; gap: 10px; }
+  .nav-btn { background: var(--ink); color: var(--cream); font-family: 'Caveat', cursive; font-size: 1.1rem; font-weight: 600; padding: 5px 18px; border-radius: 2px; text-decoration: none; transition: background 0.15s; box-shadow: 2px 2px 0 rgba(44,31,14,0.2); }
+  .nav-btn:hover { background: var(--blue); }
+  .nav-btn.disabled { background: #aaa; pointer-events: none; box-shadow: none; }
+  @media (max-width: 640px) { .cahier-body { padding: 24px 20px 32px 72px; } .fiche-title { font-size: 2.2rem; } .img-row { grid-template-columns: 1fr; } .page-header { padding: 20px; } }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-top">
+    <div>
+      <div class="matiere">Physique · Seconde · Électromagnétisme</div>
+      <div class="fiche-title">Force magnétique</div>
+      <div class="fiche-subtitle">Le champ invisible qui fait tourner les moteurs — et guide les boussoles</div>
+    </div>
+    <div class="header-badges">
+      <span class="niveau-badge">Niveau 3 — Fiche 16</span>
+      <span class="prereq-tag">F09 · Notion de force · F15 · Force électrique</span>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumb">
+  <a href="index.html">Accueil</a><span>›</span>
+  <span>Niveau 3 — Interactions &amp; forces</span><span>›</span>
+  <span>F16 · Force magnétique</span>
+</div>
+
+<div class="cahier">
+  <div class="spirale"></div>
+  <div class="cahier-body">
+
+    <div class="section-titre">1. Le champ magnétique</div>
+
+    <p>
+      Approche un aimant d'une boussole : l'aiguille pivote. Il n'y a aucun contact —
+      pourtant une force agit. C'est le <strong>champ magnétique</strong> en action.
+      Tout aimant (ou courant électrique) crée autour de lui un champ magnétique qui
+      peut exercer des forces sur d'autres aimants ou sur des conducteurs parcourus par un courant.
+    </p>
+
+    <div class="def-box">
+      <span class="def-label">Définition</span>
+      <p>
+        Le <strong>champ magnétique</strong> B<sup style="font-size:0.7em;line-height:1">→</sup>
+        est un vecteur qui décrit l'influence magnétique d'une source (aimant ou courant électrique)
+        en tout point de l'espace. Son unité est le <strong>Tesla (T)</strong>.
+        Il est représenté par des <strong>lignes de champ</strong> qui vont du pôle Nord vers le pôle Sud
+        à l'extérieur de l'aimant.
+      </p>
+    </div>
+
+    <div class="img-slot">
+      <img src="images/fiche16_regle-main-droite.png" alt="Schéma 3D des vecteurs B, I et F avec règle de la main droite">
+      <div class="img-caption">Fig. 1 — La règle de la main droite : B<sup style="font-size:0.7em;line-height:1">→</sup>, I et F<sup style="font-size:0.7em;line-height:1">→</sup> · F16</div>
+    </div>
+
+    <p>
+      Quelques ordres de grandeur pour se repérer :
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Source</th><th>B typique</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Champ magnétique terrestre</td><td><span class="mono">≈ 50 µT (50×10⁻⁶ T)</span></td></tr>
+        <tr><td>Aimant de réfrigérateur</td><td><span class="mono">≈ 10 mT</span></td></tr>
+        <tr><td>IRM médicale</td><td><span class="mono blue-text">1 à 3 T</span></td></tr>
+        <tr><td>Aimant de laboratoire</td><td><span class="mono">0,1 à 2 T</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-titre">2. Force de Laplace — courant dans un champ</div>
+
+    <p>
+      Quand un fil conducteur parcouru par un courant I est plongé dans un champ magnétique B,
+      il subit une force. C'est la <strong>force de Laplace</strong>.
+    </p>
+
+    <div class="formule">
+      F = B · I · L · sin(θ)
+      <span class="formule-label">B en Tesla · I en Ampères · L en mètres · θ = angle entre B et le fil</span>
+    </div>
+
+    <p>
+      Cas particulier le plus courant en exercice : le fil est <strong>perpendiculaire</strong> au champ (θ = 90°, sin 90° = 1) :
+    </p>
+
+    <div class="formule">
+      F = B · I · L
+      <span class="formule-label">Cas perpendiculaire (θ = 90°) — le plus fréquent en seconde</span>
+    </div>
+
+    <div class="section-titre">3. La règle de la main droite (ou des trois doigts)</div>
+
+    <p>
+      La formule donne la <em>norme</em> de la force. Sa <em>direction</em> est perpendiculaire
+      à la fois au fil et au champ — ce qui n'est pas évident. On utilise la règle de la main droite.
+    </p>
+
+    <div class="astuce">
+      <span class="astuce-icon">🖐</span>
+      <p><strong>Règle des 3 doigts de la main droite :</strong><br>
+      — Pouce → sens du courant I<br>
+      — Index → sens du champ B<sup style="font-size:0.7em;line-height:1">→</sup><br>
+      — Majeur (perpendiculaire aux deux) → sens de la force F<sup style="font-size:0.7em;line-height:1">→</sup><br>
+      Mémoriser : <strong>I — B — F</strong> dans l'ordre des doigts.</p>
+    </div>
+
+    <div class="remarque">
+      <span class="remarque-label">⚠️ Le sens, ça compte</span>
+      <p>
+        <strong>Inverser le sens du courant inverse le sens de la force.</strong>
+        Inverser le sens du champ aussi. C'est le principe du moteur électrique :
+        en alternant le sens du courant à chaque demi-tour, la force change de sens
+        et entretient la rotation. Si on applique la règle dans le mauvais sens (main gauche,
+        ou doigts dans le mauvais ordre), la direction de F sera fausse — c'est l'erreur la plus courante.
+      </p>
+    </div>
+
+    <div class="section-titre">4. Applications</div>
+
+    <div class="sous-titre">Moteur électrique</div>
+    <p>
+      Un cadre conducteur parcouru par un courant, placé dans un champ magnétique permanent,
+      subit des forces de Laplace sur ses côtés. Ces forces créent un couple de rotation :
+      c'est le principe de base de tout moteur électrique — de la trottinette au TGV.
+    </p>
+
+    <div class="sous-titre">Haut-parleur</div>
+    <p>
+      Une bobine fixée à une membrane est placée dans le champ d'un aimant permanent.
+      Le courant audio (variable) crée une force variable → la bobine oscille → la membrane vibre → son.
+    </p>
+
+    <div class="sous-titre">Boussole</div>
+    <p>
+      L'aiguille aimantée s'aligne sur le champ magnétique terrestre.
+      Le pôle Nord géographique correspond en réalité au pôle Sud magnétique de la Terre
+      (les pôles opposés s'attirent !).
+    </p>
+
+    <div class="hors-prog">
+      <span class="hors-prog-badge">⚡ Hors-programme — pour les curieux</span>
+      <p>
+        La force de Laplace est un cas particulier de la <strong>force de Lorentz</strong> :
+        toute charge q en mouvement à vitesse v<sup style="font-size:0.7em;line-height:1">→</sup>
+        dans un champ B<sup style="font-size:0.7em;line-height:1">→</sup> subit
+        F<sup style="font-size:0.7em;line-height:1">→</sup> = q · v<sup style="font-size:0.7em;line-height:1">→</sup> × B<sup style="font-size:0.7em;line-height:1">→</sup>
+        (produit vectoriel). Cette force est perpendiculaire à la vitesse → elle courbe la trajectoire
+        sans modifier la vitesse. C'est pourquoi les particules chargées décrivent des spirales dans les accélérateurs,
+        et pourquoi les aurores boréales ont cette forme : les électrons solaires sont guidés le long
+        des lignes de champ terrestre vers les pôles.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div class="exo-section">
+  <div class="exo-header">
+    <span>✏️</span>
+    <span class="exo-header-title">Exercice — Fil dans un champ magnétique</span>
+  </div>
+  <div class="exo-body">
+    <p>
+      Un fil conducteur de longueur <strong>L = 20 cm</strong> est parcouru par un courant
+      <strong>I = 3 A</strong>. Il est placé perpendiculairement à un champ magnétique uniforme
+      <strong>B = 0,5 T</strong>.
+    </p>
+    <p>
+      <strong>1.</strong> Convertir L en mètres.<br>
+      <strong>2.</strong> Calculer la norme de la force de Laplace.<br>
+      <strong>3.</strong> On double l'intensité du courant. Que devient F ?<br>
+      <strong>4.</strong> Le fil est maintenant parallèle au champ (θ = 0°). Que vaut F ?
+    </p>
+
+    <details class="correction">
+      <summary>Voir la correction</summary>
+      <div class="correction-body">
+        <p><strong>1.</strong> L = 20 cm = <strong>0,20 m</strong></p>
+        <p><strong>2.</strong> F = B · I · L = 0,5 × 3 × 0,20 = <strong>0,3 N</strong></p>
+        <p><strong>3.</strong> I' = 2I = 6 A → F' = 0,5 × 6 × 0,20 = <strong>0,6 N</strong>.
+        F double quand I double — la force est proportionnelle au courant.</p>
+        <p><strong>4.</strong> θ = 0° → sin(0°) = 0 → F = B · I · L · sin(0°) = <strong>0 N</strong>.
+        Un fil parallèle au champ ne subit aucune force de Laplace.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>Physique Seconde · F16 · Force magnétique</span>
+  <div class="nav-fiches">
+    <a class="nav-btn" href="fiche15_force-electrique.html">← Fiche 15</a>
+    <a class="nav-btn" href="fiche17_actions-reciproques.html">Fiche 17 →</a>
+  </div>
+</div>
+
+</body>
+</html>

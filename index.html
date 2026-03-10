@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphe Pédagogique — Physique Seconde</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --n0: #1a56db;
+    --n1: #0e9f6e;
+    --n2: #7e3af2;
+    --n3: #d97706;
+    --n4: #e02424;
+    --n5: #1f2937;
+    --bg: #f8f7f4;
+    --card-bg: #ffffff;
+    --border: #e5e1d8;
+    --text: #1a1a1a;
+    --subtext: #6b7280;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 32px;
+  }
+
+  header {
+    max-width: 1100px;
+    margin: 0 auto 36px;
+    border-bottom: 2px solid var(--text);
+    padding-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  header h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  header h1 span {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--subtext);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .badge-total {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    background: var(--text);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .legend {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-sep {
+    width: 1px; height: 16px;
+    background: var(--border);
+  }
+
+  .legend-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--subtext);
+  }
+
+  .level {
+    max-width: 1100px;
+    margin: 0 auto 24px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .level:nth-child(3) { animation-delay: 0.05s; }
+  .level:nth-child(5) { animation-delay: 0.10s; }
+  .level:nth-child(7) { animation-delay: 0.15s; }
+  .level:nth-child(9) { animation-delay: 0.20s; }
+  .level:nth-child(11) { animation-delay: 0.25s; }
+  .level:nth-child(13) { animation-delay: 0.30s; }
+
+  .level-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .level-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    color: white;
+  }
+
+  .level-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .level-subtitle {
+    font-size: 0.78rem;
+    color: var(--subtext);
+    font-style: italic;
+    margin-left: auto;
+  }
+
+  .cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px 12px;
+    flex: 1 1 190px;
+    max-width: 270px;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  a.card {
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  a.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    border-color: #aaa;
+  }
+
+  div.card {
+    opacity: 0.62;
+    cursor: default;
+  }
+
+  .card-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .card-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--subtext);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-status {
+    font-size: 0.62rem;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  .status-done {
+    background: #dcfce7;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+  }
+
+  .status-todo {
+    background: #f3f4f6;
+    color: #9ca3af;
+    border: 1px solid #e5e7eb;
+  }
+
+  .card-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .dep-label {
+    font-size: 0.68rem;
+    color: var(--subtext);
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  .deps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .dep-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+
+  .connector {
+    max-width: 1100px;
+    margin: 0 auto 4px;
+    display: flex;
+    justify-content: center;
+    font-size: 1.2rem;
+    opacity: 0.25;
+    letter-spacing: 0.5em;
+  }
+
+  .note {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--n5);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.8rem;
+    color: var(--subtext);
+    line-height: 1.6;
+  }
+
+  .note strong { color: var(--text); }
+
+  .l0 .level-pill, .l0 .card-accent { background: var(--n0); }
+  .l1 .level-pill, .l1 .card-accent { background: var(--n1); }
+  .l2 .level-pill, .l2 .card-accent { background: var(--n2); }
+  .l3 .level-pill, .l3 .card-accent { background: var(--n3); }
+  .l4 .level-pill, .l4 .card-accent { background: var(--n4); }
+  .l5 .level-pill, .l5 .card-accent { background: var(--n5); }
+
+  .l0 .legend-dot { background: var(--n0); }
+  .l1 .legend-dot { background: var(--n1); }
+  .l2 .legend-dot { background: var(--n2); }
+  .l3 .legend-dot { background: var(--n3); }
+  .l4 .legend-dot { background: var(--n4); }
+  .l5 .legend-dot { background: var(--n5); }
+
+  @media print {
+    body { background: white; padding: 20px; }
+    a.card:hover { transform: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <span>Physique · Classe de Seconde</span>
+    Graphe pédagogique des notions
+  </h1>
+  <span class="badge-total">21 fiches · 6 niveaux</span>
+</header>
+
+<div class="legend">
+  <div class="legend-item l0"><div class="legend-dot"></div>Niveau 0 — Repérage</div>
+  <div class="legend-item l1"><div class="legend-dot"></div>Niveau 1 — Cinématique</div>
+  <div class="legend-item l2"><div class="legend-dot"></div>Niveau 2 — Mouvements</div>
+  <div class="legend-item l3"><div class="legend-dot"></div>Niveau 3 — Forces</div>
+  <div class="legend-item l4"><div class="legend-dot"></div>Niveau 4 — Newton</div>
+  <div class="legend-item l5"><div class="legend-dot"></div>Niveau 5 — Application</div>
+  <div class="legend-sep"></div>
+  <div class="legend-status"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:4px;"></span>Fiche disponible</div>
+  <div class="legend-status"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#d1d5db;border:1px solid #9ca3af;margin-right:4px;"></span>À produire</div>
+</div>
+
+<!-- NIVEAU 0 -->
+<div class="level l0">
+  <div class="level-header">
+    <span class="level-pill">Niveau 0</span>
+    <span class="level-title">Outils de repérage</span>
+    <span class="level-subtitle">Prérequis de toute la mécanique</span>
+  </div>
+  <div class="cards-grid">
+
+    <a class="card" href="fiche01_vecteur-position.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 01 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Vecteur position</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">Aucun</span></div>
+    </a>
+
+    <a class="card" href="fiche02_vecteur-deplacement.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 02 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Vecteur déplacement</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">F01 · Vecteur position</span></div>
+    </a>
+
+  </div>
+</div>
+
+<div class="connector">↓ ↓</div>
+
+<!-- NIVEAU 1 -->
+<div class="level l1">
+  <div class="level-header">
+    <span class="level-pill">Niveau 1</span>
+    <span class="level-title">Cinématique scalaire &amp; vectorielle</span>
+    <span class="level-subtitle">Décrire un mouvement</span>
+  </div>
+  <div class="cards-grid">
+
+    <a class="card" href="fiche03_la-vitesse.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 03 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">La vitesse</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F01 · Vecteur position</span>
+        <span class="dep-tag">F02 · Vecteur déplacement</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche04_vitesse-moyenne-instantanee.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 04 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Vitesse moyenne et instantanée</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">F03 · La vitesse</span></div>
+    </a>
+
+    <a class="card" href="fiche05_vecteur-vitesse.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 05 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Vecteur vitesse</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F01 · Vecteur position</span>
+        <span class="dep-tag">F02 · Vecteur déplacement</span>
+        <span class="dep-tag">F03 · La vitesse</span>
+        <span class="dep-tag">F04 · Vit. moy./inst.</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche06_acceleration.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 06 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Accélération</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">F05 · Vecteur vitesse</span></div>
+    </a>
+
+  </div>
+</div>
+
+<div class="connector">↓ ↓</div>
+
+<!-- NIVEAU 2 -->
+<div class="level l2">
+  <div class="level-header">
+    <span class="level-pill">Niveau 2</span>
+    <span class="level-title">Types de mouvements</span>
+    <span class="level-subtitle">Classifier et analyser</span>
+  </div>
+  <div class="cards-grid">
+
+    <a class="card" href="fiche07_mru.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 07 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Mouvement rectiligne uniforme (MRU)</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F03 · La vitesse</span>
+        <span class="dep-tag">F04 · Vit. moy./inst.</span>
+        <span class="dep-tag">F06 · Accélération</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche08_mrua.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 08 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Mouvement rectiligne uniformément accéléré (MRUA)</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F06 · Accélération</span>
+        <span class="dep-tag">F07 · MRU</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<div class="connector">↓ ↓</div>
+
+<!-- NIVEAU 3 -->
+<div class="level l3">
+  <div class="level-header">
+    <span class="level-pill">Niveau 3</span>
+    <span class="level-title">Interactions &amp; forces</span>
+    <span class="level-subtitle">Comprendre les causes du mouvement</span>
+  </div>
+  <div class="cards-grid">
+
+    <a class="card" href="fiche09_notion-de-force.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 09 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Notion de force</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F05 · Vecteur vitesse</span>
+        <span class="dep-tag">F06 · Accélération</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche10_poids.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 10 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Poids</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">F09 · Notion de force</span></div>
+    </a>
+
+    <a class="card" href="fiche11_reaction-normale.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 11 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Réaction normale</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F09 · Notion de force</span>
+        <span class="dep-tag">F10 · Poids</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche12_frottement.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 12 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Force de frottement</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F09 · Notion de force</span>
+        <span class="dep-tag">F11 · Réaction normale</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche13_tension-fil.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 13 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Tension d'un fil</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">F09 · Notion de force</span></div>
+    </a>
+
+    <a class="card" href="fiche14_archimede.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 14 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Poussée d'Archimède</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F09 · Notion de force</span>
+        <span class="dep-tag">F10 · Poids</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche15_force-electrique.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 15 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Force électrique</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">F09 · Notion de force</span></div>
+    </a>
+
+    <a class="card" href="fiche16_force-magnetique.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 16 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Force magnétique</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F09 · Notion de force</span>
+        <span class="dep-tag">F15 · Force électrique</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche17_actions-reciproques.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 17 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Principe des actions réciproques</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">F09 · Notion de force</span></div>
+    </a>
+
+    <a class="card" href="fiche18_equilibre.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 18 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Équilibre des forces</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps"><span class="dep-tag">F09 à F17 · Forces</span></div>
+    </a>
+
+  </div>
+</div>
+
+<div class="connector">↓ ↓</div>
+
+<!-- NIVEAU 4 -->
+<div class="level l4">
+  <div class="level-header">
+    <span class="level-pill">Niveau 4</span>
+    <span class="level-title">Lois de Newton</span>
+    <span class="level-subtitle">Le cœur de la mécanique classique</span>
+  </div>
+  <div class="cards-grid">
+
+    <a class="card" href="fiche19_newton1.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 19 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">1ère loi de Newton <em style="font-weight:300;font-size:0.85em">(principe d'inertie)</em></div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F06 · Accélération</span>
+        <span class="dep-tag">F07 · MRU</span>
+        <span class="dep-tag">F18 · Équilibre</span>
+      </div>
+    </a>
+
+    <a class="card" href="fiche20_newton2.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 20 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">2ème loi de Newton <em style="font-weight:300;font-size:0.85em">(F = ma)</em></div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F06 · Accélération</span>
+        <span class="dep-tag">F09 · Notion de force</span>
+        <span class="dep-tag">F19 · 1ère loi Newton</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<div class="connector">↓</div>
+
+<!-- NIVEAU 5 -->
+<div class="level l5">
+  <div class="level-header">
+    <span class="level-pill">Niveau 5</span>
+    <span class="level-title">Application</span>
+    <span class="level-subtitle">Synthèse de toutes les notions</span>
+  </div>
+  <div class="cards-grid">
+
+    <a class="card" href="fiche21_chute-libre.html">
+      <div class="card-accent"></div>
+      <div class="card-num">Fiche 21 <span class="card-status status-done">✓ disponible</span></div>
+      <div class="card-name">Chute libre 1D</div>
+      <span class="dep-label">Prérequis :</span>
+      <div class="deps">
+        <span class="dep-tag">F08 · MRUA</span>
+        <span class="dep-tag">F10 · Poids</span>
+        <span class="dep-tag">F19 · 1ère loi Newton</span>
+        <span class="dep-tag">F20 · 2ème loi Newton</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<div class="note">
+  <strong>Note de lecture :</strong> Les fiches sont numérotées dans l'ordre pédagogique optimal — une fiche ne peut être abordée qu'une fois ses prérequis maîtrisés.
+  Les cartes <strong>cliquables</strong> pointent vers la fiche HTML correspondante.
+  Contenu aligné sur <code>PLAN-PEDAGOGIQUE.md</code> — 21/21 fiches produites.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche 09 — Notion de force · Physique Seconde</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:      #fdf6e3;
+    --cream-dk:   #f5ead0;
+    --line:       #e2d8c0;
+    --ink:        #2c1f0e;
+    --ink-lt:     #5c4a30;
+    --blue:       #1a4fa0;
+    --blue-lt:    #dce8f8;
+    --def-bg:     #fff0f0;
+    --def-border: #c0392b;
+    --def-label:  #c0392b;
+    --def-text:   #7a1010;
+    --hp-bg:      #f5f0ff;
+    --hp-border:  #7c3aed;
+    --hp-label:   #7c3aed;
+    --hp-text:    #3b1a6e;
+    --red:        #b03030;
+    --green:      #1a6b3a;
+    --sub:        #8a7560;
+    --margin-color: #e8b8b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background: #e8e0d0;
+    color: var(--ink);
+    line-height: 1.85;
+    padding: 40px 20px 80px;
+  }
+
+  .page-header {
+    max-width: 760px; margin: 0 auto 32px;
+    background: var(--cream-dk);
+    border: 2px solid var(--ink); border-radius: 3px;
+    padding: 28px 36px; position: relative;
+    box-shadow: 4px 4px 0 rgba(44,31,14,0.15);
+  }
+  .page-header::before {
+    content: ''; position: absolute;
+    top: 6px; left: 6px; right: -6px; bottom: -6px;
+    background: rgba(44,31,14,0.07); border-radius: 3px; z-index: -1;
+  }
+  .header-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 16px; padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .matiere {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--sub); margin-bottom: 6px;
+  }
+  .fiche-title {
+    font-family: 'Caveat', cursive; font-size: 3rem;
+    font-weight: 700; color: var(--ink); line-height: 1.1;
+  }
+  .fiche-subtitle {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: 1rem; color: var(--ink-lt); margin-top: 6px;
+  }
+  .header-badges {
+    text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  .niveau-badge {
+    display: inline-block; background: var(--ink); color: var(--cream);
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 2px;
+  }
+  .prereq-tag {
+    font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--red);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .prereq-tag::before { content: '↳'; }
+
+  .breadcrumb {
+    max-width: 760px; margin: 0 auto 24px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--sub);
+    letter-spacing: 0.05em; display: flex; gap: 8px; align-items: center;
+  }
+  .breadcrumb a { color: var(--sub); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--ink); }
+
+  .cahier {
+    max-width: 760px; margin: 0 auto;
+    background: var(--cream); border: 1.5px solid #bfb090; border-radius: 2px;
+    box-shadow: 3px 3px 0 rgba(44,31,14,0.12); position: relative; overflow: hidden;
+  }
+  .cahier::before {
+    content: ''; position: absolute;
+    top: 0; left: 64px; width: 1.5px; height: 100%;
+    background: var(--margin-color); z-index: 1; pointer-events: none;
+  }
+  .spirale {
+    position: absolute; top: 0; left: 0; width: 52px; height: 100%;
+    background: repeating-linear-gradient(180deg, transparent, transparent 28px, rgba(44,31,14,0.07) 28px, rgba(44,31,14,0.07) 30px);
+    z-index: 2; pointer-events: none;
+  }
+  .spirale::after {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 100%;
+    background: repeating-linear-gradient(180deg, transparent, transparent 24px, #bfb090 24px, #bfb090 30px, transparent 30px, transparent 44px);
+    border-radius: 4px;
+  }
+  .cahier-body {
+    padding: 36px 44px 44px 88px; background: var(--cream); position: relative; z-index: 3;
+  }
+
+  .section-titre {
+    font-family: 'Caveat', cursive; font-size: 2rem; font-weight: 700;
+    color: var(--blue); margin: 44px 0 14px; padding-bottom: 4px;
+    border-bottom: 2px solid var(--blue); display: inline-block;
+  }
+  .section-titre:first-child { margin-top: 0; }
+
+  .sous-titre {
+    font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700;
+    color: var(--red); margin: 32px 0 10px;
+  }
+
+  .cahier-body p { font-size: 1rem; line-height: 1.85; margin-bottom: 14px; }
+  .cahier-body p:last-child { margin-bottom: 0; }
+
+  .f {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.88em;
+    background: rgba(26,79,160,0.1); padding: 1px 5px;
+    border-radius: 3px; color: var(--blue); white-space: nowrap;
+  }
+
+  .formule {
+    background: #fffde8; border: 1.5px solid #d4b800; border-radius: 3px;
+    padding: 14px 20px 14px 22px; margin: 18px 0;
+    font-family: 'Caveat', cursive; font-size: 1.6rem; font-weight: 700;
+    color: var(--ink); position: relative; box-shadow: 2px 2px 0 rgba(212,184,0,0.3);
+  }
+  .formule::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%; background: #d4b800; border-radius: 3px 0 0 3px;
+  }
+  .formule-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; font-weight: 400;
+    color: var(--sub); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 6px; display: block;
+  }
+
+  .def-box {
+    border: 1.5px solid var(--def-border); border-radius: 3px;
+    padding: 16px 20px; margin: 18px 0;
+    background: var(--def-bg); position: relative;
+  }
+  .def-label {
+    font-family: 'Caveat', cursive; font-size: 1rem; font-weight: 700;
+    color: var(--def-label); position: absolute;
+    top: -13px; left: 12px; background: var(--def-bg); padding: 0 6px;
+  }
+  .def-box p { font-size: 1rem; line-height: 1.75; color: var(--def-text); }
+  .def-box strong { color: var(--def-border); }
+
+  .remarque {
+    border: 1.5px dashed var(--red); border-radius: 3px;
+    padding: 16px 20px; margin: 18px 0; background: #fdf0f0; position: relative;
+  }
+  .remarque-label {
+    font-family: 'Caveat', cursive; font-size: 1rem; font-weight: 700;
+    color: var(--red); position: absolute; top: -13px; left: 12px;
+    background: #fdf0f0; padding: 0 6px;
+  }
+  .remarque p { font-size: 1rem; line-height: 1.75; color: #5a1010; margin-bottom: 0; }
+  .remarque strong { color: var(--red); }
+
+  .hors-prog {
+    background: var(--hp-bg); border: 1.5px solid var(--hp-border);
+    border-radius: 2px 2px 2px 18px; padding: 18px 22px; margin: 32px 0;
+    box-shadow: 2px 3px 8px rgba(124,58,237,0.12); transform: rotate(-0.5deg);
+  }
+  .hors-prog-badge {
+    font-family: 'Caveat', cursive; font-size: 1.2rem; font-weight: 700;
+    color: var(--hp-label); display: block; margin-bottom: 8px;
+  }
+  .hors-prog p { font-size: 0.97rem; line-height: 1.75; color: var(--hp-text); font-style: italic; margin-bottom: 0; }
+
+  .astuce {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: #edfaf3; border: 1.5px solid var(--green);
+    border-radius: 3px; padding: 14px 18px; margin: 18px 0;
+  }
+  .astuce-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .astuce p { font-size: 0.97rem; line-height: 1.75; color: #0d3a20; margin-bottom: 0; }
+
+  .img-slot {
+    border: 1.5px solid var(--line); border-radius: 3px; overflow: hidden;
+    margin: 18px 0; box-shadow: 2px 2px 0 rgba(44,31,14,0.1);
+  }
+  .img-slot img { width: 100%; display: block; }
+  .img-caption {
+    font-family: 'Caveat', cursive; font-size: 1rem; color: var(--sub);
+    text-align: center; padding: 6px 12px;
+    background: var(--cream-dk); border-top: 1px solid var(--line);
+  }
+  .img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.96rem; margin: 18px 0; }
+  th {
+    background: var(--cream-dk); font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--sub); padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--line);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(26,79,160,0.04); }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.88em; }
+  .blue-text { color: var(--blue); font-weight: 600; }
+
+  .exo-section {
+    max-width: 760px; margin: 32px auto 0; background: #f8f8f0;
+    border: 1.5px solid #bfb090; border-top: 4px solid var(--green);
+    border-radius: 2px; box-shadow: 3px 3px 0 rgba(44,31,14,0.1); overflow: hidden;
+  }
+  .exo-header { background: var(--green); padding: 12px 24px; display: flex; align-items: center; gap: 10px; }
+  .exo-header-title { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700; color: white; }
+  .exo-body { padding: 28px 36px; background: #f8f8f0; font-size: 1rem; line-height: 1.85; }
+  .exo-body p { margin-bottom: 12px; }
+
+  details.correction { margin-top: 20px; }
+  details.correction summary {
+    cursor: pointer; font-family: 'Caveat', cursive; font-size: 1.2rem; font-weight: 600;
+    color: var(--green); user-select: none; padding: 6px 0;
+    list-style: none; display: flex; align-items: center; gap: 8px;
+  }
+  details.correction summary::before { content: '▶'; font-size: 0.7rem; transition: transform 0.2s; }
+  details[open].correction summary::before { transform: rotate(90deg); }
+  .correction-body {
+    background: #f0f8f0; border-left: 3px solid var(--green);
+    padding: 16px 20px; margin-top: 10px; border-radius: 0 4px 4px 0;
+    font-size: 0.97rem; line-height: 1.85;
+  }
+  .correction-body p { margin-bottom: 10px; }
+  .correction-body p:last-child { margin-bottom: 0; }
+
+  .page-footer {
+    max-width: 760px; margin: 28px auto 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--sub);
+    flex-wrap: wrap; gap: 8px;
+  }
+  .nav-fiches { display: flex; gap: 10px; }
+  .nav-btn {
+    background: var(--ink); color: var(--cream); font-family: 'Caveat', cursive;
+    font-size: 1.1rem; font-weight: 600; padding: 5px 18px; border-radius: 2px;
+    text-decoration: none; transition: background 0.15s;
+    box-shadow: 2px 2px 0 rgba(44,31,14,0.2);
+  }
+  .nav-btn:hover { background: var(--blue); }
+  .nav-btn.disabled { background: #aaa; pointer-events: none; box-shadow: none; }
+
+  @media (max-width: 640px) {
+    .cahier-body { padding: 24px 20px 32px 72px; }
+    .fiche-title { font-size: 2.2rem; }
+    .img-row { grid-template-columns: 1fr; }
+    .page-header { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-top">
+    <div>
+      <div class="matiere">Physique · Seconde · Mécanique</div>
+      <div class="fiche-title">Notion de force</div>
+      <div class="fiche-subtitle">Comprendre ce qui fait bouger — ou immobilise — les objets</div>
+    </div>
+    <div class="header-badges">
+      <span class="niveau-badge">Niveau 3 — Fiche 09</span>
+      <span class="prereq-tag">F05 · Vecteur vitesse, F06 · Accélération</span>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumb">
+  <a href="index.html">Accueil</a><span>›</span>
+  <span>Niveau 3 — Interactions &amp; forces</span><span>›</span>
+  <span>F09 · Notion de force</span>
+</div>
+
+<div class="cahier">
+  <div class="spirale"></div>
+  <div class="cahier-body">
+
+    <div class="section-titre">1. Qu'est-ce qu'une force ?</div>
+
+    <p>
+      Intuitivement, une force c'est une <em>poussée</em> ou une <em>traction</em>.
+      Mais la physique est plus précise : une force, c'est toujours l'effet d'un objet sur un autre.
+      <strong>Il n'existe pas de force sans deux acteurs.</strong>
+    </p>
+
+    <div class="def-box">
+      <span class="def-label">Définition</span>
+      <p>
+        Une <strong>force</strong> modélise l'<strong>interaction entre deux objets</strong>.
+        Elle peut modifier l'état de mouvement d'un objet (l'accélérer, le freiner, le dévier)
+        ou le déformer. Une force s'exerce <em>toujours</em> d'un objet sur un autre —
+        jamais d'un objet sur lui-même.
+      </p>
+    </div>
+
+    <p>
+      Exemples du quotidien : la Terre <em>attire</em> le ballon (poids),
+      la table <em>pousse</em> le livre posé dessus (réaction normale),
+      le câble <em>tire</em> l'ascenseur (tension). Dans chaque cas,
+      il y a bien deux objets qui interagissent.
+    </p>
+
+    <div class="section-titre">2. Le vecteur force — 4 caractéristiques</div>
+
+    <p>
+      Une force est un <strong>vecteur</strong> : elle ne se résume pas à un nombre.
+      Pour la décrire complètement, il faut quatre informations.
+    </p>
+
+    <div class="img-row">
+      <div>
+        <div class="img-slot">
+          <img src="images/fiche09_vecteur-force.png" alt="Vecteur force avec ses 4 caractéristiques légendées">
+          <div class="img-caption">Fig. 1 — Les 4 caractéristiques d'un vecteur force · F09</div>
+        </div>
+      </div>
+      <div>
+        <table>
+          <thead>
+            <tr><th>Caractéristique</th><th>Définition</th><th>Exemple</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Point d'application</strong></td>
+              <td>Là où la force s'applique sur l'objet</td>
+              <td>Centre de gravité (poids), surface de contact</td>
+            </tr>
+            <tr>
+              <td><strong>Direction</strong></td>
+              <td>La droite le long de laquelle agit la force</td>
+              <td>Verticale (poids), horizontale (poussée)</td>
+            </tr>
+            <tr>
+              <td><strong>Sens</strong></td>
+              <td>Le côté de la flèche</td>
+              <td>Vers le bas (poids), vers la gauche</td>
+            </tr>
+            <tr>
+              <td><span class="mono blue-text">‖F<sup style="font-size:0.7em;line-height:1">→</sup>‖</span> — <strong>Norme</strong></td>
+              <td>L'intensité de la force</td>
+              <td>10 N, 500 N…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="formule">
+      [F] = Newton (N) = kg · m/s²
+      <span class="formule-label">Unité SI de la force — hommage à Isaac Newton</span>
+    </div>
+
+    <div class="astuce">
+      <span class="astuce-icon">💡</span>
+      <p><strong>Repère concret :</strong> 1 Newton, c'est approximativement le poids d'une tablette de chocolat (100 g).
+      Ton propre poids est d'environ <strong>600–700 N</strong>. Un moteur de voiture peut développer plusieurs milliers de Newton.</p>
+    </div>
+
+    <div class="section-titre">3. Contact vs distance</div>
+
+    <div class="sous-titre">Forces de contact</div>
+
+    <p>
+      Ces forces nécessitent un contact physique entre les deux objets.
+      Dès que le contact est rompu, la force disparaît.
+    </p>
+    <p>
+      Exemples : la réaction normale d'une table sur un livre, la tension d'un fil sur une masse,
+      le frottement d'un sol sur une semelle, la poussée d'une main sur une porte.
+    </p>
+
+    <div class="sous-titre">Forces à distance</div>
+
+    <p>
+      Ces forces agissent sans contact, à travers le vide s'il le faut.
+      Les deux objets n'ont pas besoin de se toucher.
+    </p>
+    <p>
+      Exemples : la gravité (la Terre attire la Lune sans fil),
+      la force magnétique (un aimant attire un clou à distance),
+      la force électrique (un ballon chargé fait coller les cheveux sans toucher).
+    </p>
+
+    <div class="remarque">
+      <span class="remarque-label">⚠️ Attention</span>
+      <p>
+        <strong>Force ≠ mouvement.</strong> Un objet peut être soumis à des forces sans bouger
+        (un mur tient bien en place malgré la gravité !), et un objet en mouvement n'a pas
+        forcément une force dans le sens de son déplacement. C'est une erreur très courante.
+        On y reviendra en détail avec les lois de Newton (fiches 19 et 20).
+      </p>
+    </div>
+
+    <div class="section-titre">4. Le bilan des forces</div>
+
+    <p>
+      En physique, avant de calculer quoi que ce soit, on dresse le <strong>bilan des forces</strong> :
+      la liste exhaustive de <em>toutes</em> les forces qui s'appliquent sur l'objet étudié.
+      C'est une étape obligatoire — sauter cette étape, c'est s'exposer à des erreurs garanties.
+    </p>
+
+    <p><strong>Méthode systématique en 3 étapes :</strong></p>
+    <p>
+      <strong>1.</strong> Identifier clairement l'<em>objet étudié</em> (celui sur lequel on fait le bilan).<br>
+      <strong>2.</strong> Lister <em>tous les objets</em> qui sont en contact avec lui ou interagissent à distance.<br>
+      <strong>3.</strong> Pour chaque objet extérieur identifié, noter la force exercée <em>sur</em> l'objet étudié.
+    </p>
+
+    <div class="img-slot">
+      <img src="images/fiche09_bilan-forces-livre.png" alt="Livre posé sur une table avec les forces P vers le bas et R vers le haut représentées">
+      <div class="img-caption">Fig. 2 — Bilan des forces sur un livre posé sur une table · F09</div>
+    </div>
+
+    <p>
+      Dans l'exemple du livre sur la table : l'objet étudié est le livre.
+      Deux objets interagissent avec lui — la Terre (à distance → poids P<sup style="font-size:0.7em;line-height:1">→</sup> vers le bas)
+      et la table (par contact → réaction normale R<sup style="font-size:0.7em;line-height:1">→</sup> vers le haut).
+      Le livre est immobile, donc ces deux forces s'équilibrent exactement.
+    </p>
+
+    <div class="remarque">
+      <span class="remarque-label">⚠️ Piège classique</span>
+      <p>
+        <strong>Ne pas confondre les paires action-réaction avec le bilan des forces.</strong>
+        Quand la Terre attire le livre (poids), le livre attire aussi la Terre en retour
+        — c'est la 3ème loi de Newton. Mais ces deux forces s'appliquent sur des objets
+        <em>différents</em> (livre et Terre). Dans le bilan des forces sur le livre,
+        on ne note que les forces qui s'appliquent <em>sur lui</em>.
+      </p>
+    </div>
+
+    <div class="hors-prog">
+      <span class="hors-prog-badge">⚡ Hors-programme — pour les curieux</span>
+      <p>
+        En réalité, toutes les forces de l'univers se ramènent à seulement
+        <strong>4 interactions fondamentales</strong> : la gravitation (la plus faible, porte portée infinie),
+        l'électromagnétisme (la lumière, les aimants, la chimie — porte portée infinie),
+        la force nucléaire forte (colle les noyaux atomiques, porte portée ultra-courte)
+        et la force nucléaire faible (responsable de certaines désintégrations radioactives).
+        La réaction normale d'une table est en réalité de l'électromagnétisme entre atomes —
+        rien ne se "touche" vraiment au niveau quantique. 🤯
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div class="exo-section">
+  <div class="exo-header">
+    <span>✏️</span>
+    <span class="exo-header-title">Exercice — Le livre sur la table</span>
+  </div>
+  <div class="exo-body">
+    <p>
+      Un livre de masse m = 0,3 kg est posé en équilibre sur une table horizontale.
+    </p>
+    <p>
+      <strong>1.</strong> Identifier tous les objets qui exercent une force sur le livre.<br>
+      <strong>2.</strong> Nommer et décrire (direction, sens) chaque force exercée sur le livre.<br>
+      <strong>3.</strong> Représenter ces forces sous forme de vecteurs sur un schéma.
+      Que peut-on dire de leur somme puisque le livre est immobile ?<br>
+      <strong>4.</strong> La table exerce-t-elle une force sur la Terre ? Si oui, laquelle ?
+    </p>
+
+    <details class="correction">
+      <summary>Voir la correction</summary>
+      <div class="correction-body">
+        <p><strong>1.</strong> Deux objets interagissent avec le livre : la <em>Terre</em> (à distance) et la <em>table</em> (par contact).</p>
+        <p><strong>2.</strong>
+          — Poids P<sup style="font-size:0.7em;line-height:1">→</sup> : exercé par la Terre sur le livre. Direction verticale, sens vers le bas.<br>
+          — Réaction normale R<sup style="font-size:0.7em;line-height:1">→</sup> : exercée par la table sur le livre. Direction verticale, sens vers le haut.
+        </p>
+        <p><strong>3.</strong> Les deux flèches sont égales et opposées, partant du centre du livre.
+          Le livre étant immobile, la somme vectorielle est nulle :
+          P<sup style="font-size:0.7em;line-height:1">→</sup> + R<sup style="font-size:0.7em;line-height:1">→</sup> = <strong>0<sup style="font-size:0.7em;line-height:1">→</sup></strong>
+        </p>
+        <p><strong>4.</strong> Oui — 3ème loi de Newton. Le livre exerce sur la table une force égale et opposée à R<sup style="font-size:0.7em;line-height:1">→</sup>,
+        vers le bas. Mais cette force s'applique sur la table, pas sur le livre.
+        Elle n'apparaît donc pas dans le bilan des forces sur le livre.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>Physique Seconde · F09 · Notion de force</span>
+  <div class="nav-fiches">
+    <a class="nav-btn" href="fiche08_mrua.html">← Fiche 08</a>
+    <a class="nav-btn" href="fiche10_poids.html">Fiche 10 →</a>
+  </div>
+</div>
+
+</body>
+</html>
